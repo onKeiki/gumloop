@@ -13,4 +13,10 @@ bun run example
 
 See the [example setup guide](examples/order-desk/README.md) to configure Keiki Push mode and try a follow-up message.
 
-For your own server, import `createGumloopHandler` and register it as the Keiki webhook endpoint. Run one handler instance per Keiki and Gumloop agent binding to serialize turns within a conversation. Implement `GumloopSessionStore` to store each opaque conversation key and its assigned Gumloop session ID.
+## Use in your own server
+
+```sh
+npm install @onkeiki/gumloop
+```
+
+Import `createGumloopHandler` from `@onkeiki/gumloop` and register it as the Keiki webhook endpoint. Run one handler instance per Keiki and Gumloop agent binding to serialize turns within a conversation. Implement `GumloopSessionStore` to store each opaque conversation key and its assigned Gumloop session ID.
