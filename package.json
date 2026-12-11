@@ -1,0 +1,40 @@
+{
+  "name": "@onkeiki/gumloop",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Run Gumloop agents on Keiki's external harness",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/onKeiki/gumloop.git"
+  },
+  "files": ["dist", "src"],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "bun": "./src/index.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "tsc",
+    "check-types": "tsc --noEmit",
+    "lint": "oxlint src tests examples",
+    "test": "bun test",
+    "example": "bun --env-file=examples/order-desk/.env examples/order-desk/index.ts",
+    "clean": "rm -rf dist",
+    "prepublishOnly": "rm -rf dist && tsc"
+  },
+  "dependencies": {
+    "@onkeiki/channels": "^0.1.7",
+    "arktype": "2.2.9"
+  },
+  "devDependencies": {
+    "@types/bun": "^1.4.1",
+    "oxlint": "1.77.0",
+    "typescript": "^7.0.2"
+  }
+}
