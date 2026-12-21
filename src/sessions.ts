@@ -77,7 +77,6 @@ export function createSessions(apiKey: string, fetcher: Fetcher) {
           const parsed = await parseResponse(response, sessionResponse, 'gumloop_invalid_transcript')
           const { state, messages } = parsed.session
           if (state === 'approval_required') throw new GumloopError('gumloop_approval_required')
-          // A queue receipt can arrive while GET still returns the previous completed turn.
           const inputIndex = messages.findIndex(({ id, role }) => id === inputId && role === 'user')
           if (inputIndex >= 0) {
             if (state === 'failed') throw new GumloopError('gumloop_session_failed')

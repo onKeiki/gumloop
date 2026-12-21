@@ -22,7 +22,6 @@ export type GumloopHandlerOptions = {
   gumloopAgentId: string
   gumloopApiKey: string
   sessions: GumloopSessionStore
-  /** Register the asynchronous turn with a host that stops work after the response. */
   waitUntil?: (work: Promise<void>) => void
   fetch?: Fetcher
 }
@@ -53,7 +52,6 @@ export function createGumloopHandler(options: GumloopHandlerOptions): (request: 
     }
 
     if (verified.kind === 'cancelled') active.get(verified.cancelled.turnId)?.abort()
-    // Arrivals remain unconsumed and Keiki dispatches them as a later turn.
     if (verified.kind !== 'turn') return new Response(null, { status: 202 })
 
     const { turn } = verified
@@ -98,7 +96,6 @@ export function createGumloopHandler(options: GumloopHandlerOptions): (request: 
     let result: CompleteInput = { status: 'completed' }
     let submittedSession: string | undefined
     try {
-      // Silent notices and background loops do not start a customer-facing Gumloop run.
       const input = keikiMessagesPrompt(turn.messages).trim()
       if (!turn.silent && !turn.quietLoop && input) {
         signal.throwIfAborted()

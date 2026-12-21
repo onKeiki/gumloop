@@ -115,7 +115,6 @@ test('a signed dispatch replies once and later turns retain only their own chat 
   expect((await handler(dispatch(first))).status).toBe(202)
   await Promise.all(f.jobs)
 
-  // Simulate reopening the handler while keeping its durable session store.
   const reopened = createGumloopHandler(f.options)
   expect((await reopened(dispatch(turn('follow-up')))).status).toBe(202)
   await Promise.all(f.jobs)
